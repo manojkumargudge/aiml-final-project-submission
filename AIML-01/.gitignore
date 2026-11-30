@@ -1,0 +1,73 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Datasets and generated ML artifacts
+data/raw/
+data/processed/
+mlruns/
+mlflow.db
+mlflow.db.bak-*
+artifacts/
+/models/
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+
+# Frontend
+node_modules/
+dist/
+build/
+coverage/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+tmp/
+temp/
+
+# Local databases
+*.db
+*.sqlite3
+
+# All local data (only data/README.md is tracked)
+data/*
+!data/README.md
+*.parquet
+.ipynb_checkpoints/
+# Generated report JSON (large; regenerate with the src.models CLIs). Files already
+# committed stay tracked; this only keeps new ones out by default.
+reports/*.json
+# Evidently drift reports (src.monitoring.run_drift); their paths are stored in drift_reports.
+reports/drift/
+# Chaos-test runs (scripts/chaos_kafka_restart.py): consumer logs and summary.json.
+reports/chaos/
+# Throughput benchmark results (scripts/bench_throughput.py).
+reports/bench/
+
+# Scheduled drift job logs (scripts/scheduled_drift.ps1).
+logs/
+
+# Load test raw output (scripts/load_test_score.py); the committed copy is in docs/evidence/.
+reports/load_test/

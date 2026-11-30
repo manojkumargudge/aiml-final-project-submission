@@ -1,0 +1,29 @@
+# Milestone 1: data loading and validation.
+# Pinned conservatively for later compatibility with Feast, Evidently and torch.
+numpy==1.26.4
+pandas==2.2.3
+# Milestone 2: model comparison (native XGBoost API; scikit-learn not required).
+xgboost==2.1.4
+scipy==1.17.1
+# Milestone 3: scoring API, persistence, streaming.
+# Security (pip-audit 2026-10-23): fastapi 0.143.0 allows starlette >= 1.3.1 (fixes 7 starlette
+# advisories, IDs in README "Security"); cryptography 50.0.2 fixes PYSEC-2026-3552 and needs
+# mlflow >= 3.16; mlflow 3.17.2 fixes CVE-2026-53995 and CVE-2026-115886 (pip-audit 2026-10-24).
+# An existing mlflow.db then needs `mlflow db upgrade` (one-way).
+fastapi==0.143.0
+starlette==1.7.0
+cryptography==50.0.2
+pydantic==2.14.1
+uvicorn==0.34.0
+psycopg[binary]==3.2.3
+psycopg-pool==3.2.8  # PostgresStore connection pool (DB_POOL_SIZE, default 10)
+confluent-kafka==2.6.1
+# MLOps: training-run tracking and model registry (training only; not in requirements-serving).
+mlflow==3.17.2
+# Feature store (entity state online; docs/feature_store.md). 0.47.0: newest release that
+# works with numpy 1.26.4 / pydantic 2.14.1; it pins pyarrow 18.0.0.
+feast[redis]==0.47.0
+# Drift monitoring (batch job, not in requirements-serving). 0.7.23: current API (Report /
+# Dataset / DataDefinition, evidently.presets); adds no change to the pins above; pip-audit clean
+# 2026-10-24. Telemetry off via EVIDENTLY_DISABLE_TELEMETRY=1 / DO_NOT_TRACK=1.
+evidently==0.7.23
