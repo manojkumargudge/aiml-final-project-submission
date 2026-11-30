@@ -1,0 +1,270 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1d2330;
+  --muted: #5b6475;
+  --line: #d9dee7;
+  --banner-bg: #fff4d6;
+  --banner-fg: #5c4100;
+  --info: #1f5fbf;
+  --ok: #1e7a3c;
+  --warn: #9a5b00;
+  --error: #b42318;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+.banner {
+  background: var(--banner-bg);
+  color: var(--banner-fg);
+  border-bottom: 1px solid #e8cf86;
+  padding: 8px 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.header {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.header a {
+  color: var(--fg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.main {
+  padding: 16px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 1.4rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.note {
+  font-weight: 600;
+}
+
+.big {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table tr.selected td {
+  background: #eef3fb;
+}
+
+.badge {
+  display: inline-block;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-info { color: var(--info); }
+.badge-ok { color: var(--ok); }
+.badge-warn { color: var(--warn); }
+.badge-error { color: var(--error); }
+.badge-muted { color: var(--muted); }
+
+.error {
+  border: 1px solid var(--error);
+  color: var(--error);
+  padding: 10px 12px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+
+.dx {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.dx-image {
+  flex: 1 1 480px;
+  max-width: 640px;
+}
+
+.dx-side {
+  flex: 1 1 420px;
+}
+
+.stack {
+  position: relative;
+  line-height: 0;
+}
+
+.stack-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #000;
+}
+
+/* The 224px map stretched to the image's box: covers the whole image, no crop. */
+.stack-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: 12px 16px;
+  }
+  .table {
+    font-size: 0.9rem;
+  }
+}
+
+.header {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.header nav a {
+  font-weight: 500;
+  margin-right: 14px;
+}
+
+.table tr.clickable {
+  cursor: pointer;
+}
+
+.table tr.clickable:hover td {
+  background: #f3f6fb;
+}
+
+.review-fields {
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+}
+
+.review-fields fieldset {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  display: flex;
+  gap: 18px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+}
+
+.field input,
+.field textarea {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid #b9c1ce;
+  border-radius: 4px;
+}
+
+.review button {
+  justify-self: start;
+  font: inherit;
+  padding: 6px 14px;
+}
+
+.saved {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.uid {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+  word-break: break-all;
+}
+
+.pager button {
+  font: inherit;
+}
+
+.warning {
+  border: 1px solid #e0a100;
+  background: #fff8e1;
+  color: #5c4100;
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin: 8px 0 12px;
+}
+
+.field input[type="file"] {
+  border: none;
+  padding: 0;
+}
+
+/* Patient-direction letters on the CT image edges. */
+.marker {
+  position: absolute;
+  color: #ffd54f;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  text-shadow: 0 0 3px #000;
+  pointer-events: none;
+}
+
+.marker-top { top: 6px; left: 50%; transform: translateX(-50%); }
+.marker-bottom { bottom: 6px; left: 50%; transform: translateX(-50%); }
+.marker-left { left: 6px; top: 50%; transform: translateY(-50%); }
+.marker-right { right: 6px; top: 50%; transform: translateY(-50%); }
